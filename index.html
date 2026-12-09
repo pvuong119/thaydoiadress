@@ -129,7 +129,33 @@ details.tech summary:before{content:"▸";transition:transform .2s;color:var(--g
 details.tech[open] summary:before{transform:rotate(90deg)}
 details.tech .in{padding:2px 16px 14px;font-size:13.5px}
 details.tech ul{padding-left:18px}details.tech li{margin:3px 0}
-code{background:var(--bluebg);color:var(--blue);padding:1px 6px;border-radius:5px;font-size:12.5px;font-family:Consolas,Menlo,monospace}
+code{background:var(--bluebg);color:var(--blue);padding:2px 7px;border-radius:5px;font-size:12.5px;font-family:Consolas,Menlo,monospace;white-space:nowrap;display:inline;word-break:keep-all}
+[data-theme="dark"] code{color:#9cc9f5}
+code.path{white-space:normal;word-break:break-all}
+[data-theme="dark"]{color-scheme:dark}
+.ck select option{background:var(--card);color:var(--text)}
+.tech-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.tech-bar .chip{font-weight:600}
+.kv{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kv th{width:30%;text-align:left;vertical-align:top;color:var(--muted);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.kv td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+.codeblock{position:relative;margin:8px 0 12px;border-radius:10px;background:#0b1626;border:1px solid #223653;overflow:hidden}
+.codeblock .ch{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#122340;color:#9db0c9;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase}
+.codeblock .cp{border:1px solid #2f4a73;background:transparent;color:#cfdaea;border-radius:6px;font-size:11.5px;padding:3px 10px;cursor:pointer;font-family:inherit}
+.codeblock .cp:hover{border-color:var(--gold);color:#fff}
+.codeblock pre{margin:0;padding:12px 14px;overflow-x:auto;color:#d7e6fa;font:12.5px/1.65 Consolas,Menlo,monospace;white-space:pre}
+.codeblock .k{color:#e4c77a}.codeblock .r{color:#ff8f87}.codeblock .g{color:#7fe0b0}.codeblock .c{color:#6f87a8}
+.steps{counter-reset:st;list-style:none;padding:0!important;margin:8px 0}
+.steps li{counter-increment:st;position:relative;padding:6px 0 6px 34px;margin:0!important}
+.steps li:before{content:counter(st);position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#0b2038;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.sev{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:6px}
+.sev.hi{background:var(--redbg);color:var(--red)}.sev.mid{background:var(--orangebg);color:var(--orange)}.sev.lo{background:var(--greenbg);color:var(--green)}
+.tech-sub{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--gold);font-weight:700;margin:12px 0 4px}
+details.tech .in{max-width:100%;overflow-wrap:anywhere}
+details.tech .in li{overflow-wrap:break-word}
+.btn.on{background:var(--gold);border-color:var(--gold);color:#0b2038;font-weight:600}
+@media(max-width:900px){.kv th{width:38%}#toggleAll{font-size:12px;padding:7px 9px}}
 /* ba */
 .ba{display:grid;grid-template-columns:1fr 46px 1fr;gap:0;align-items:stretch}
 .ba .side{border-radius:12px;padding:18px}
@@ -160,8 +186,8 @@ code{background:var(--bluebg);color:var(--blue);padding:1px 6px;border-radius:5p
 .ck[data-s="verify"]{border-left:4px solid var(--orange)}.ck[data-s="todo"]{border-left:4px solid var(--red)}
 .ck.hide{display:none}
 .priority{counter-reset:p;list-style:none}
-.priority li{counter-increment:p;display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.priority li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.priority li{counter-increment:p;display:block;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.9}
+.priority li:before{content:counter(p);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1}
 [data-theme="dark"] .priority li:before{background:var(--gold);color:#0b2038}
 .risk{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .risk:last-child{border:0}
@@ -179,6 +205,7 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
   .ck{grid-template-columns:30px 1fr}.ck select{grid-column:1/-1}
   h2{font-size:21px}.hide-m{display:none}
 }
+@media(max-width:600px){.topbar .t{display:none}.topbar{gap:6px}.topbar .btn{padding:7px 8px;font-size:12px}.menu-btn{margin-right:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 @media print{
   .sidebar,.topbar,.filters,.menu-btn{display:none!important}
@@ -215,7 +242,7 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
 <header class="topbar">
   <button class="btn menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
   <div class="t">Website Maintenance, Technical SEO &amp; Business Information Update</div>
-  <button class="btn" id="toggleAll">Mở rộng chi tiết kỹ thuật</button>
+  <button class="btn" id="toggleAll" type="button">Mở rộng chi tiết kỹ thuật</button>
   <button class="btn" id="themeBtn">🌙 Dark</button>
   <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
   <div class="progress-top" id="scrollBar"></div>
@@ -315,14 +342,26 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
       <div><b>Còn cần làm</b>Đối chiếu báo cáo import, xác nhận từng redirect hoạt động, theo dõi GSC để xem số lỗi giảm tiếp.</div>
     </div>
     <div class="callout c-red"><b>Không được hiểu rằng toàn bộ 185 lỗi đã được xử lý thành công.</b> Mức giảm 32,7% là số liệu từ GSC, còn việc import redirect vẫn cần xác minh.</div>
-    <details class="tech"><summary>Chi tiết kỹ thuật</summary><div class="in"><ul>
-      <li>Nguồn: 185 URL trong báo cáo GSC; 151 đường dẫn duy nhất sau khi loại bỏ query parameters và trùng lặp; mức cao nhất trước đó 275 URL.</li>
-      <li>Thu thập sitemap Products, Collections, Pages để đối chiếu URL còn tồn tại.</li>
-      <li>Đề xuất <code>Redirect 301</code> từ URL cũ sang URL đích tương ứng trong sitemap.</li>
-      <li>Gallery: chuyển hướng từ dạng Collection sang Page.</li>
-      <li>Quartz Countertops: không bán trực tiếp qua giỏ hàng, chuyển sang quy trình Request a Quote.</li>
-      <li>Shopify gửi email “Import URL Redirect Summary” có chứa lỗi — cần mở file báo cáo, lọc các dòng lỗi và nhập lại.</li>
-    </ul></div></details>
+    <details class="tech"><summary>Chi tiết kỹ thuật — quy trình xử lý 404 &amp; Redirect 301</summary><div class="in">
+  <div class="tech-bar"><span class="chip">GSC</span><span class="chip">Sitemap</span><span class="chip">Shopify URL Redirects</span><span class="sev mid">Cần đối chiếu import</span></div>
+  <table class="kv">
+    <tr><th>Nguồn dữ liệu</th><td>Báo cáo GSC: 185 URL lỗi 404; mức cao nhất trước đó 275 URL</td></tr>
+    <tr><th>Làm sạch</th><td>Loại bỏ query parameters (<code>?...</code>) và trùng lặp → <b>151</b> đường dẫn duy nhất</td></tr>
+    <tr><th>Phân loại</th><td>Product · Collection · Page · Blog · URL khác</td></tr>
+    <tr><th>Nguồn đối chiếu</th><td>Sitemap Products, Collections, Pages (các URL đang tồn tại)</td></tr>
+    <tr><th>Kiểu chuyển hướng</th><td><code>301</code> (Moved Permanently) — giữ giá trị SEO của URL cũ</td></tr>
+    <tr><th>Trường hợp đặc biệt</th><td>Gallery: Collection → Page · Quartz Countertops: giỏ hàng → Request a Quote</td></tr>
+    <tr><th>Trạng thái import</th><td>Đã import; email “Import URL Redirect Summary” có báo lỗi</td></tr>
+  </table>
+  <div class="tech-sub">Quy trình đã áp dụng</div>
+  <ol class="steps"><li>Xuất danh sách URL 404 từ GSC, chuẩn hóa về đường dẫn (bỏ domain, bỏ query).</li><li>Đối chiếu từng đường dẫn với sitemap để tìm URL đích đang tồn tại.</li><li>Lập bảng <code>Redirect from → Redirect to</code>, ưu tiên đích gần nghĩa nhất (cùng sản phẩm/bộ sưu tập).</li><li>Import file CSV lên Shopify (Content → Navigation → URL Redirects).</li><li>Nhận báo cáo Import Summary qua email và đối chiếu các dòng lỗi.</li></ol>
+  <div class="codeblock"><div class="ch"><span>Định dạng CSV import Shopify (ví dụ minh họa)</span><button class="cp" type="button">Sao chép</button></div><pre><span class="c">// Ví dụ cấu trúc — không phải dữ liệu thật</span>
+Redirect from,Redirect to
+<span class="r">/duong-dan-cu-1</span>,<span class="g">/duong-dan-moi-1</span>
+<span class="r">/duong-dan-cu-2</span>,<span class="g">/duong-dan-moi-2</span></pre></div>
+  <div class="tech-sub">Việc cần làm với lỗi import</div>
+  <ul><li>Mở email Import URL Redirect Summary, lọc các dòng báo lỗi.</li><li>Các nguyên nhân thường gặp: URL nguồn đã tồn tại sẵn, đích sai định dạng, redirect trùng hoặc tạo vòng lặp.</li><li>Sửa và import lại phần lỗi, sau đó dùng “Validate fix” trong GSC.</li></ul>
+</div></details>
   </div>
 
   <div class="grid g2">
@@ -334,6 +373,9 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
         <div><b>Đã làm / kết quả</b>Xác định đây không mặc định là lỗi, giữ nguyên các redirect hợp lệ.</div>
         <div><b>Còn cần làm</b>Kiểm tra redirect chain, redirect loop và internal links còn trỏ vào URL cũ.</div>
       </div>
+      <details class="tech"><summary>Chi tiết kỹ thuật</summary><div class="in">
+        <table class="kv"><tr><th>Redirect chain</th><td>A → B → C. Nên rút gọn thành A → C để Google và khách đến nhanh hơn.</td></tr><tr><th>Redirect loop</th><td>A → B → A. Gây lỗi không tải được trang; cần xử lý ngay.</td></tr><tr><th>Internal links</th><td>Liên kết nội bộ nên trỏ thẳng URL đích, không đi qua redirect.</td></tr></table>
+      </div></details>
     </div>
     <div class="card reveal">
       <div class="item-title"><h3>4.3 Blocked by robots.txt</h3><span class="badge b-green">Đã kiểm tra, không thay đổi</span></div>
@@ -343,6 +385,9 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
         <div><b>Đã làm / kết quả</b>Phân loại: giỏ hàng, tài khoản, tìm kiếm, bộ lọc sản phẩm, xác thực, dịch vụ kỹ thuật. Chưa thấy trang quan trọng bị chặn nhầm nên <b>không sửa robots.txt</b>.</div>
         <div><b>Còn cần làm</b>Theo dõi lại nếu GSC phát sinh URL mới bị chặn.</div>
       </div>
+      <details class="tech"><summary>Chi tiết kỹ thuật — 26 URL theo nhóm</summary><div class="in">
+        <table class="kv"><tr><th>Giỏ hàng / Checkout</th><td>Không cần lập chỉ mục</td></tr><tr><th>Tài khoản / Xác thực</th><td>Trang riêng tư của khách</td></tr><tr><th>Tìm kiếm / Bộ lọc</th><td>Sinh vô số URL trùng lặp</td></tr><tr><th>Dịch vụ kỹ thuật</th><td>Không phải nội dung kinh doanh</td></tr><tr><th>Quyết định</th><td><span class="sev lo">Giữ nguyên robots.txt</span></td></tr></table>
+      </div></details>
     </div>
     <div class="card reveal">
       <div class="item-title"><h3>4.4 Duplicate without user-selected canonical</h3><span class="badge b-green">Đã kiểm tra, không thay đổi</span></div>
@@ -350,6 +395,7 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
         <div><b>Vấn đề</b>2 URL có đuôi <code>.atom</code> bị báo trùng lặp.</div>
         <div><b>Kết luận</b>Đây là Atom Feed (nguồn cấp dữ liệu), không phải trang nội dung. Không redirect hay đổi canonical vì không cần thiết.</div>
       </div>
+      <details class="tech"><summary>Chi tiết kỹ thuật</summary><div class="in"><table class="kv"><tr><th>Định dạng</th><td>Atom Feed (<code>.atom</code>) của Shopify, dành cho trình đọc tin</td></tr><tr><th>Rủi ro nếu sửa</th><td>Redirect hoặc canonical sai có thể làm hỏng nguồn cấp dữ liệu</td></tr><tr><th>Quyết định</th><td><span class="sev lo">Không thay đổi</span></td></tr></table></div></details>
     </div>
     <div class="card reveal">
       <h3>Tổng quan 4 nhóm cảnh báo GSC</h3>
@@ -406,6 +452,16 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
       <div class="callout c-green" style="margin:0"><b>Nguyên tắc bảo vệ</b><br>✓ Không công bố địa chỉ mới<br>✓ Không xóa các thành phố vẫn thuộc khu vực phục vụ<br>✓ Giữ nguyên URL và cấu trúc Local SEO</div>
       <div class="callout c-green" style="margin:0"><b>Hạn chế ảnh hưởng</b><br>✓ Giao diện, giá sản phẩm, tracking, chức năng kinh doanh<br>✓ Không tự ý đổi địa chỉ kho thực tế trong hệ thống vận hành</div>
     </div>
+    <details class="tech"><summary>Chi tiết kỹ thuật — cách rà soát lại địa chỉ cũ</summary><div class="in">
+      <div class="tech-sub">Từ khóa cần tìm trong toàn bộ Theme</div>
+      <div class="tech-bar"><span class="chip">3871</span><span class="chip">75409</span><span class="chip">County Road 424</span><span class="chip">Anna</span><span class="chip">showroom</span><span class="chip">warehouse</span><span class="chip">directions</span></div>
+      <ol class="steps"><li>Shopify Admin → Online Store → Themes → Edit code.</li><li>Dùng ô tìm kiếm toàn Theme cho từng từ khóa, ghi lại số kết quả và danh sách file.</li><li>Phân loại: nội dung hiển thị, Schema/JSON-LD, Google Maps embed, metafield/metaobject, comment mã.</li><li>Sau khi vá, export Theme mới và chạy lại để so sánh số kết quả.</li></ol>
+      <div class="codeblock"><div class="ch"><span>Tìm nhanh trên bản Theme đã giải nén</span><button class="cp" type="button">Sao chép</button></div><pre><span class="c"># Chạy trong thư mục Theme đã export</span>
+grep -rniE "3871|75409|county road 424" .
+<span class="c"># Đếm số file có kết quả</span>
+grep -rliE "3871|75409|county road 424" . | wc -l</pre></div>
+      <table class="kv"><tr><th>Nơi dễ bị sót</th><td>JSON-LD, Google Maps iframe, <code class="path">templates/*.json</code>, Metaobjects, meta description, bản dịch, đoạn mã đã comment</td></tr><tr><th>Số liệu nền</th><td>635 file · 75 file liên quan · 44 file chứa “3871” · 109 kết quả · 366 vị trí (audit ban đầu)</td></tr><tr><th>Hiện tại</th><td>30 kết quả · 15 file (tìm kiếm thực tế trong Shopify)</td></tr></table>
+    </div></details>
   </div>
 </section>
 
@@ -504,7 +560,16 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
       <div><b>Đã thực hiện</b>Loại bỏ thuộc tính mặc định rỗng; người thực hiện đã xác nhận thao tác sửa.</div>
       <div><b>Còn cần làm</b>Mở trang Trade Program ngoài website để kiểm tra hiển thị và lưu form.</div>
     </div>
-    <details class="tech"><summary>Chi tiết kỹ thuật</summary><div class="in"><ul><li>File: <code>sections/tradeprogram.liquid</code></li><li>Setting: <code>sch_zip</code></li><li>Cách xử lý: bỏ thuộc tính <code>default</code> rỗng khỏi schema của setting.</li></ul></div></details>
+    <details class="tech"><summary>Chi tiết kỹ thuật — Invalid Schema</summary><div class="in">
+  <div class="tech-bar"><span class="chip">Liquid Section Schema</span><span class="sev mid">Cần kiểm thử live</span></div>
+  <table class="kv"><tr><th>File</th><td><code class="path">sections/tradeprogram.liquid</code></td></tr><tr><th>Setting</th><td><code>sch_zip</code></td></tr><tr><th>Thông báo lỗi</th><td>Default can’t be blank</td></tr><tr><th>Nguyên nhân gốc</th><td>Giá trị <code>default</code> của setting ZIP bị để rỗng sau khi gỡ địa chỉ cũ</td></tr></table>
+  <div class="codeblock"><div class="ch"><span>Mẫu sửa trong {% schema %} (minh họa)</span><button class="cp" type="button">Sao chép</button></div><pre><span class="c">// Trước — bị Shopify từ chối</span>
+{ "type": "text", "id": "sch_zip", "label": "ZIP", <span class="r">"default": ""</span> }
+
+<span class="c">// Sau — bỏ thuộc tính default rỗng</span>
+{ "type": "text", "id": "sch_zip", "label": "ZIP" }</pre></div>
+  <div class="tech-sub">Cần kiểm tra sau khi lưu</div><ul><li>Trang Trade Program hiển thị bình thường.</li><li>Ô ZIP trong form vẫn nhập và gửi được.</li><li>Không còn địa chỉ cũ trong section này.</li></ul>
+</div></details>
   </div>
 
   <div class="card reveal" style="margin-bottom:14px">
@@ -515,7 +580,11 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
       <div><b>Đã thực hiện</b>Hướng dẫn khôi phục file Section tương ứng để hai bên khớp nhau.</div>
       <div><b>Còn cần làm</b>Kiểm tra các trang City dùng mẫu v2 hiển thị đủ nội dung.</div>
     </div>
-    <details class="tech"><summary>Chi tiết kỹ thuật</summary><div class="in"><ul><li>File: <code>templates/page.city-seo-v2.json</code></li><li>Block: <code>style_7TdRDE</code></li><li>Nguyên nhân: Section Schema không còn khai báo block type mà JSON Template đang tham chiếu.</li></ul></div></details>
+    <details class="tech"><summary>Chi tiết kỹ thuật — Invalid Block Type</summary><div class="in">
+  <div class="tech-bar"><span class="chip">Section ↔ JSON Template</span><span class="sev mid">Cần kiểm thử live</span></div>
+  <table class="kv"><tr><th>File template</th><td><code class="path">templates/page.city-seo-v2.json</code></td></tr><tr><th>Block lỗi</th><td><code>style_7TdRDE</code></td></tr><tr><th>Nguyên nhân</th><td>JSON Template tham chiếu block type mà Section Schema hiện tại không khai báo</td></tr><tr><th>Cách xử lý</th><td>Khôi phục Section Liquid tương ứng để Schema khớp lại với Template</td></tr></table>
+  <div class="tech-sub">Quy tắc cần nhớ</div><ul><li>Mỗi <code>type</code> trong template JSON phải có block cùng tên trong <code>{% schema %}</code> của section.</li><li>Khi sửa Section, luôn kiểm tra template JSON đang dùng nó.</li><li>Nên export Theme dự phòng trước khi sửa Schema.</li></ul>
+</div></details>
   </div>
 
   <div class="card reveal">
@@ -526,7 +595,15 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
       <div><b>Đã thực hiện</b>Hướng dẫn tách riêng và cập nhật đúng hai file; người thực hiện xác nhận hoàn thành.</div>
       <div><b>Còn cần làm</b>Kiểm tra giao diện live và tìm lại địa chỉ cũ sau khi lưu.</div>
     </div>
-    <details class="tech"><summary>Chi tiết kỹ thuật</summary><div class="in"><ul><li><code>sections/city-seo-v2.liquid</code> — chứa mã Liquid.</li><li><code>templates/page.city-seo-v2.json</code> — chỉ chứa JSON hợp lệ.</li></ul></div></details>
+    <details class="tech"><summary>Chi tiết kỹ thuật — Invalid JSON</summary><div class="in">
+  <div class="tech-bar"><span class="chip">JSON syntax</span><span class="sev mid">Cần kiểm thử live</span></div>
+  <table class="kv"><tr><th>Nguyên nhân</th><td>Mã Liquid bị dán nhầm vào file JSON Template</td></tr><tr><th>File Liquid</th><td><code class="path">sections/city-seo-v2.liquid</code> — chứa HTML/Liquid và <code>{% schema %}</code></td></tr><tr><th>File JSON</th><td><code class="path">templates/page.city-seo-v2.json</code> — chỉ chứa JSON hợp lệ</td></tr></table>
+  <div class="codeblock"><div class="ch"><span>Nhận biết file JSON bị dán nhầm</span><button class="cp" type="button">Sao chép</button></div><pre><span class="c">// JSON hợp lệ bắt đầu bằng { và có "sections" / "order"</span>
+{ "sections": { ... }, "order": [ ... ] }
+
+<span class="c">// Dấu hiệu sai: xuất hiện thẻ HTML hoặc Liquid</span>
+<span class="r">&lt;div class="..."&gt;  {% for ... %}  {{ section.settings... }}</span></pre></div>
+</div></details>
   </div>
   <div class="callout c-orange reveal">Dù đã xác nhận thao tác, vẫn cần <b>kiểm tra lại giao diện live</b> và <b>tìm kiếm lại địa chỉ cũ</b> sau khi lưu.</div>
 </section>
@@ -561,13 +638,18 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
   <div class="card reveal" style="margin-top:16px">
     <h3>Giá trị cho doanh nghiệp</h3>
     <p style="margin-top:6px">Xác nhận được hệ thống email đang hoạt động đúng nơi (Google Workspace), tránh việc đổi cấu hình sai khiến thư khách hàng bị thất lạc. Đồng thời lấy lại được các file cần thiết cho công việc audit.</p>
-    <details class="tech"><summary>Chi tiết kỹ thuật — MX Records</summary><div class="in">
-      <ul><li>DNS được quản lý tại <b>Cloudflare</b>.</li><li>Tổng cộng 7 MX Records được kiểm tra.</li>
-      <li>5 MX Records của tên miền chính trỏ về <b>Google Workspace</b>.</li>
-      <li>2 MX Records thuộc <b>Mailgun</b> trên subdomain <code>mail</code>.</li></ul>
-      <div style="display:flex;gap:6px;margin-top:10px;height:18px;border-radius:9px;overflow:hidden"><div style="flex:5;background:var(--blue)" title="Google Workspace: 5"></div><div style="flex:2;background:var(--gold)" title="Mailgun: 2"></div></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px">■ 5 Google Workspace &nbsp; ■ 2 Mailgun</div>
-    </div></details>
+    <details class="tech"><summary>Chi tiết kỹ thuật — DNS &amp; MX Records</summary><div class="in">
+  <div class="tech-bar"><span class="chip">Cloudflare DNS</span><span class="chip">Google Workspace</span><span class="chip">Mailgun</span><span class="sev lo">Không thay đổi DNS</span></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nhóm MX</th><th>Số bản ghi</th><th>Phạm vi</th><th>Quyết định</th></tr></thead><tbody>
+    <tr><td>Google Workspace</td><td><b>5</b></td><td>Tên miền chính</td><td>Giữ nguyên</td></tr>
+    <tr><td>Mailgun</td><td><b>2</b></td><td>Subdomain <code>mail</code></td><td>Giữ nguyên</td></tr>
+    <tr><td>Zoho</td><td><b>0</b></td><td>Không còn trỏ về Zoho</td><td>Giải thích cảnh báo “Yet to point MX Records”</td></tr></tbody></table></div>
+  <div style="display:flex;gap:4px;margin-top:12px;height:18px;border-radius:9px;overflow:hidden"><div style="flex:5;background:var(--blue)" title="Google Workspace: 5"></div><div style="flex:2;background:var(--gold)" title="Mailgun: 2"></div></div>
+  <div style="font-size:12px;color:var(--muted);margin-top:4px">Tổng 7 MX Records · 5 Google Workspace · 2 Mailgun</div>
+  <div class="tech-sub">Chuỗi chẩn đoán</div>
+  <ol class="steps"><li>Không thấy email Shopify trong Zoho; thư mới nhất ngày 26/11/2026.</li><li>Zoho Admin báo Yet to point MX Records.</li><li>Mở Cloudflare, liệt kê 7 MX Records.</li><li>5 bản ghi của tên miền chính trỏ về Google → thư đến Gmail.</li><li>Đăng nhập info@usacabinetsoutlet.com trên Gmail và tìm thấy Theme Export, Product Export, Import URL Redirect Summary.</li></ol>
+  <div class="callout c-orange" style="margin:8px 0 0"><b>Cảnh báo:</b> không trỏ MX về Zoho trở lại và không xóa bản ghi Mailgun, vì sẽ làm thất lạc thư hoặc hỏng email giao dịch.</div>
+</div></details>
   </div>
 </section>
 
@@ -673,9 +755,28 @@ footer{margin:50px auto 0;max-width:1080px;text-align:center;color:var(--muted);
   $$('#nav a').forEach(function(a){a.addEventListener('click',function(){$('#sidebar').classList.remove('open')})});
 
   /* expand/collapse */
-  var expanded=false;
-  $('#toggleAll').onclick=function(){expanded=!expanded;$$('details.tech').forEach(function(d){d.open=expanded});this.textContent=expanded?'Thu gọn chi tiết kỹ thuật':'Mở rộng chi tiết kỹ thuật'};
-  window.addEventListener('beforeprint',function(){$$('details.tech').forEach(function(d){d.open=true})});
+  var tBtn=$('#toggleAll'),allD=$$('details.tech');
+  function syncBtn(){
+    var openN=allD.filter(function(d){return d.open}).length,all=openN===allD.length;
+    tBtn.textContent=(all?'Thu gọn':'Mở rộng')+' chi tiết kỹ thuật ('+openN+'/'+allD.length+')';
+    tBtn.classList.toggle('on',all);
+  }
+  allD.forEach(function(d){d.addEventListener('toggle',syncBtn)});
+  tBtn.addEventListener('click',function(e){
+    e.preventDefault();
+    var shouldOpen=allD.some(function(d){return !d.open});
+    allD.forEach(function(d){d.open=shouldOpen});
+    syncBtn();
+  });
+  syncBtn();
+  window.addEventListener('beforeprint',function(){allD.forEach(function(d){d.open=true})});
+  /* copy buttons */
+  $$('.codeblock .cp').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.closest('.codeblock').querySelector('pre').innerText;
+    function ok(){b.textContent='Đã sao chép ✓';setTimeout(function(){b.textContent='Sao chép'},1500)}
+    try{navigator.clipboard.writeText(t).then(ok,function(){fb()})}catch(e){fb()}
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+  })});
 
   /* scroll progress + active nav */
   var links=$$('#nav a'),secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
