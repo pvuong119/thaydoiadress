@@ -123,6 +123,43 @@ footer{margin:54px 0 30px;border-top:1px solid var(--line);padding-top:16px;text
   body{font-size:12.5px;background:#fff}.card,.step,.vf,.res{break-inside:avoid}
   details.d .in{display:block}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.mode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.mode span.t{font-size:13.5px;color:var(--muted);flex:1;min-width:220px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--soft);color:var(--text);padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--navy);color:#fff;font-weight:600}
+[data-theme="dark"] .seg button.on{background:var(--gold);color:#0b2038}
+.plain{display:flex;gap:10px;align-items:flex-start;background:var(--bluebg);border-radius:10px;padding:11px 14px;font-size:14.5px;margin:8px 0 10px}
+.plain b{white-space:nowrap;color:var(--blue)}
+.todo{font-size:14.5px;padding-left:18px}.todo li{margin:3px 0}
+details.tech{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+details.tech summary{cursor:pointer;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:8px}
+[data-theme="dark"] details.tech summary{color:#cfe0f5}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech summary:before{content:"▸";color:var(--gold);transition:transform .2s}
+details.tech[open] summary:before{transform:rotate(90deg)}
+details.tech summary .pill{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;background:var(--navy);color:#fff;padding:1px 8px;border-radius:99px;font-weight:700}
+[data-theme="dark"] details.tech summary .pill{background:var(--gold);color:#0b2038}
+details.tech .in{padding:2px 14px 14px}
+.kv{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kv th{width:30%;text-align:left;vertical-align:top;color:var(--muted);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.kv td{padding:8px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+code{background:var(--bluebg);color:var(--blue);padding:2px 7px;border-radius:5px;font-size:12.5px;font-family:Consolas,Menlo,monospace;overflow-wrap:anywhere}
+[data-theme="dark"] code{color:#9cc9f5}
+.mx{display:flex;height:20px;border-radius:10px;overflow:hidden;margin:12px 0 4px}
+.mx div{display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+.tcard{margin-bottom:14px}
+.tcard .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tcard h3{font-size:17px}
+.sel{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-family:inherit;font-size:13px}
+.vf2{border-left:4px solid var(--orange)}.vf2[data-s="ok"]{border-left-color:var(--green)}.vf2[data-s="fix"]{border-left-color:#d6453d}
+textarea.nt{width:100%;margin-top:10px;min-height:64px;resize:vertical;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-family:inherit;font-size:13.5px}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px;font-size:14px}
+.gl div b{color:var(--navy)}[data-theme="dark"] .gl div b{color:#fff}
+@media(max-width:900px){.gl{grid-template-columns:1fr}.kv th{width:38%}}
+@media print{.mode{display:none}details.tech .in{display:block}}
 </style>
 </head>
 <body>
@@ -134,6 +171,7 @@ footer{margin:54px 0 30px;border-top:1px solid var(--line);padding-top:16px;text
       <a href="#done">Công việc đã làm</a>
       <a href="#results">Kết quả ghi nhận</a>
       <a href="#verify">Cần xác minh</a>
+      <a href="#glossary">Thuật ngữ</a>
     </nav>
     <span class="sp"></span>
     <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
@@ -161,84 +199,121 @@ footer{margin:54px 0 30px;border-top:1px solid var(--line);padding-top:16px;text
       <div class="card kpi h reveal"><div class="v" data-c="6">0</div><div class="l">Giai đoạn cập nhật Theme</div><div class="s">Phase 1–5 và Final Patch, đã thực hiện</div></div>
       <div class="card kpi h reveal"><div class="v" data-c="4">0</div><div class="l">Nhóm cảnh báo GSC đã rà soát</div><div class="s">Google Search Console</div></div>
       <div class="card kpi h reveal"><div class="v" data-c="3">0</div><div class="l">Lỗi phát sinh đã xử lý</div><div class="s">Trong quá trình cập nhật Shopify</div></div>
-      <div class="card kpi o h reveal"><div class="v" data-c="4">0</div><div class="l">Nội dung chờ xác minh</div><div class="s">Chưa có kết quả độc lập</div></div>
+      <div class="card kpi o h reveal"><div class="v" id="pendKpi">4</div><div class="l">Nội dung chờ xác minh</div><div class="s">Chưa có kết quả độc lập</div></div>
     </div>
   </section>
+
+  <div class="mode reveal">
+    <span class="t"><b>Cách đọc báo cáo:</b> mỗi hạng mục có phần “Nói đơn giản” cho mọi người và phần “Chi tiết kỹ thuật” dành cho người chuyên. Chọn chế độ phù hợp.</span>
+    <div class="seg" id="seg"><button type="button" data-m="basic" class="on">Cơ bản</button><button type="button" data-m="pro">Chuyên sâu</button></div>
+    <button class="btn" id="toggleAll" type="button">Mở rộng chi tiết kỹ thuật</button>
+  </div>
 
   <!-- 1 DONE -->
   <section id="done">
     <div class="sh reveal"><div class="n">1</div><h2>Công việc đã làm</h2></div>
     <p class="lead reveal">Toàn bộ các hạng mục dưới đây đã được thực hiện trong ngày.</p>
 
-    <h3 class="reveal" style="margin:6px 0 12px;font-size:18px">Cập nhật thông tin trên website Shopify</h3>
-    <p class="lead reveal" style="margin-top:-6px">Rà soát và cập nhật thông tin địa chỉ showroom, warehouse cũ trên toàn bộ website, theo 6 giai đoạn.</p>
-    <div class="tl">
-      <div class="card step reveal"><div class="t"><h3>Phase 1 — Trang chủ, chân trang và dữ liệu có cấu trúc</h3><span class="badge b-g">Đã thực hiện</span></div>
-        <div class="chips"><span class="chip">Homepage</span><span class="chip">Footer</span><span class="chip">Structured Data</span><span class="chip">Google Maps</span></div></div>
-      <div class="card step reveal"><div class="t"><h3>Phase 2 — Giới thiệu, liên hệ, showroom</h3><span class="badge b-g">Đã thực hiện</span></div>
-        <div class="chips"><span class="chip">About Us</span><span class="chip">Contact</span><span class="chip">Showroom</span><span class="chip">Form đặt lịch</span><span class="chip">FAQ &amp; CTA</span></div></div>
-      <div class="card step reveal"><div class="t"><h3>Phase 3 — Trang Local SEO</h3><span class="badge b-g">Đã thực hiện</span></div>
-        <div class="chips"><span class="chip">Trang Tiểu bang</span><span class="chip">Trang Khu vực</span><span class="chip">Trang Thành phố</span><span class="chip">Local SEO Schema</span></div></div>
-      <div class="card step reveal"><div class="t"><h3>Phase 4 — Sản phẩm, bộ sưu tập và chính sách</h3><span class="badge b-g">Đã thực hiện</span></div>
-        <div class="chips"><span class="chip">Product</span><span class="chip">Collection</span><span class="chip">FAQ</span><span class="chip">Shipping &amp; Delivery</span><span class="chip">Privacy Policy</span><span class="chip">Trang báo giá</span></div></div>
-      <div class="card step reveal"><div class="t"><h3>Phase 5 — Rà soát cuối</h3><span class="badge b-g">Đã thực hiện</span></div>
-        <div class="chips"><span class="chip">Dallas</span><span class="chip">Frisco</span><span class="chip">Plano</span><span class="chip">Trade Program</span><span class="chip">Sale Campaign</span></div></div>
-      <div class="card step reveal"><div class="t"><h3>Final Patch — 15 file cuối cùng</h3><span class="badge b-g">Đã thực hiện</span></div>
-        <p>Đã cập nhật 15 file cuối cùng, hoàn tất đợt cập nhật nội dung trên Theme.</p></div>
+    <div class="card tcard reveal">
+      <div class="hd"><h3>A. Cập nhật thông tin địa chỉ trên website Shopify</h3><span class="badge b-g">Đã thực hiện</span></div>
+      <div class="plain"><b>Nói đơn giản</b><span>Địa chỉ showroom và warehouse cũ không còn được giới thiệu cho khách. Thay vào đó, website mời khách liên hệ tư vấn, yêu cầu báo giá và xác nhận cách giao hàng. Địa chỉ mới chưa được công bố.</span></div>
+      <ul class="todo"><li>Đã thực hiện đầy đủ Phase 1, 2, 3, 4, 5 và Final Patch (15 file cuối cùng).</li><li>Đã cập nhật Homepage, Footer, About Us, Contact, Showroom, Product, Collection, FAQ, Policies và các trang Local SEO.</li><li>Đã cập nhật các vị trí Google Maps và Structured Data liên quan đến địa chỉ cũ.</li></ul>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="keep"><i>→</i><span>“Mời đến showroom” thành <b>liên hệ tư vấn</b></span></div>
+        <div class="keep"><i>→</i><span>“Chỉ đường, lấy hàng” thành <b>yêu cầu báo giá</b></span></div>
+        <div class="keep"><i>→</i><span>“Nhận hàng tại địa điểm cũ” thành <b>xác nhận phương án giao hàng</b></span></div>
+      </div>
+      <details class="tech"><summary><span class="pill">Kỹ thuật</span>Các giai đoạn và nhóm file đã cập nhật</summary><div class="in">
+        <table class="kv">
+          <tr><th>Phase 1</th><td>Homepage, Footer và Structured Data (JSON-LD); gỡ địa chỉ và Google Maps cũ ở các vị trí liên quan.</td></tr>
+          <tr><th>Phase 2</th><td>About Us, Contact, Showroom, Appointment Form, FAQ và CTA liên quan; đổi mục đích từ tham quan showroom sang liên hệ tư vấn.</td></tr>
+          <tr><th>Phase 3</th><td>Local SEO Landing Pages theo cấu trúc State → Region → City, Metaobject Templates, Local SEO Schema, Google Maps và CTA.</td></tr>
+          <tr><th>Phase 4</th><td>Product, Collection, FAQ, Shipping &amp; Delivery Policy, Privacy Policy, các trang dịch vụ và Quote Pages.</td></tr>
+          <tr><th>Phase 5</th><td>Dallas, Frisco, Plano, Google Maps, Trade Program và Sale Campaign.</td></tr>
+          <tr><th>Final Patch</th><td>Cập nhật 15 file cuối cùng sau khi export bản Theme mới nhất.</td></tr>
+          <tr><th>Giữ nguyên</th><td>URL, cấu trúc Local SEO, các thành phố thuộc khu vực phục vụ; không đụng đến giá sản phẩm, tracking và địa chỉ kho trong hệ thống vận hành.</td></tr>
+        </table>
+      </div></details>
     </div>
 
-    <div class="grid g2" style="margin-top:20px">
-      <div class="card reveal">
-        <h3 style="font-size:16px;margin-bottom:6px">Nội dung được thay thế</h3>
-        <div class="swap"><span class="a">Mời khách đến showroom</span><span class="ar">→</span><span class="b">Liên hệ tư vấn</span></div>
-        <div class="swap"><span class="a">Chỉ đường, lấy hàng tại kho</span><span class="ar">→</span><span class="b">Yêu cầu báo giá</span></div>
-        <div class="swap"><span class="a">Nhận hàng tại địa điểm cũ</span><span class="ar">→</span><span class="b">Xác nhận phương án giao hàng</span></div>
-      </div>
-      <div class="card reveal">
-        <h3 style="font-size:16px;margin-bottom:8px">Giữ nguyên có chủ đích</h3>
-        <div class="grid" style="gap:9px">
-          <div class="keep"><i>✓</i><span>URL và định hướng SEO theo khu vực phục vụ.</span></div>
-          <div class="keep"><i>✓</i><span>Chưa công bố địa chỉ mới.</span></div>
-          <div class="keep"><i>✓</i><span>robots.txt và canonical, vì chưa cần thay đổi.</span></div>
-          <div class="keep"><i>✓</i><span>DNS và cấu hình email đang hoạt động.</span></div>
-        </div>
-      </div>
+    <div class="card tcard reveal">
+      <div class="hd"><h3>B. Technical SEO — rà soát Google Search Console</h3><span class="badge b-g">Đã thực hiện</span></div>
+      <div class="plain"><b>Nói đơn giản</b><span>Google Search Console là nơi Google báo cho chủ website biết các trang có vấn đề. Chúng tôi đã xem từng nhóm cảnh báo, xác định cái nào thật sự cần sửa và cái nào là hiện tượng bình thường.</span></div>
+      <ul class="todo"><li>Phân tích lỗi 404 (trang không tìm thấy) và đối chiếu với sitemap.</li><li>Xử lý chuyển hướng URL Gallery.</li><li>Rà soát URL Quartz Countertops, giữ nguyên mô hình Request a Quote.</li><li>Kiểm tra Page with Redirect, Blocked by robots.txt và Duplicate Canonical.</li><li>Không thay đổi robots.txt hoặc canonical vì không cần thiết.</li></ul>
+      <details class="tech"><summary><span class="pill">Kỹ thuật</span>Từng nhóm cảnh báo: ý nghĩa và kết luận</summary><div class="in">
+        <table class="kv">
+          <tr><th>404 — Not Found</th><td>Trang cũ không còn tồn tại. Đã đối chiếu URL lỗi với sitemap Products, Collections, Pages và lập danh sách chuyển hướng <code>301</code> (chuyển hướng vĩnh viễn) sang trang đích tương ứng.</td></tr>
+          <tr><th>Gallery</th><td>Chuyển hướng từ dạng Collection sang dạng Page.</td></tr>
+          <tr><th>Quartz Countertops</th><td>Không bán qua giỏ hàng; giữ mô hình Request a Quote.</td></tr>
+          <tr><th>Page with Redirect</th><td>Trang có chuyển hướng không được lập chỉ mục là hành vi bình thường của Google; giữ các redirect hợp lệ, chỉ cần để ý chuỗi redirect (redirect chain), vòng lặp (redirect loop) và liên kết nội bộ.</td></tr>
+          <tr><th>Blocked by robots.txt</th><td>Các URL bị chặn thuộc nhóm giỏ hàng, tài khoản, tìm kiếm, bộ lọc sản phẩm, xác thực và dịch vụ kỹ thuật; không có trang kinh doanh quan trọng bị chặn nhầm nên giữ nguyên <code>robots.txt</code>.</td></tr>
+          <tr><th>Duplicate canonical</th><td>Các URL đuôi <code>.atom</code> là Atom Feed (nguồn cấp dữ liệu), không phải trang nội dung nên không redirect, không đổi canonical.</td></tr>
+        </table>
+      </div></details>
     </div>
 
-    <div class="grid g3" style="margin-top:20px">
-      <div class="card ic h reveal"><h3><span class="ico">🔍</span>Technical SEO</h3>
-        <ul><li>Rà soát báo cáo Google Search Console.</li><li>Phân tích lỗi 404 và đối chiếu sitemap.</li><li>Xử lý chuyển hướng URL Gallery.</li><li>Rà soát URL Quartz Countertops, giữ mô hình Request a Quote.</li><li>Kiểm tra Page with Redirect, Blocked by robots.txt và Duplicate Canonical.</li></ul></div>
-      <div class="card ic h reveal"><h3><span class="ico">🛠</span>Xử lý kỹ thuật Shopify</h3>
-        <ul><li>Invalid Schema.</li><li>Invalid Block Type.</li><li>Invalid JSON.</li><li>Khôi phục sự tương thích giữa Liquid Section và JSON Template.</li></ul>
-        <details class="d"><summary>Giải thích đơn giản</summary><div class="in">Đây là các thông báo Shopify đưa ra khi lưu Theme. Cả ba đã được xử lý trong lúc cập nhật.</div></details></div>
-      <div class="card ic h reveal"><h3><span class="ico">✉</span>Hệ thống email</h3>
-        <ul><li>Kiểm tra Zoho Mail, Cloudflare DNS và MX Records.</li><li>Truy cập đúng Gmail doanh nghiệp.</li><li>Tìm email Theme Export, Product Export và báo cáo URL Redirect.</li></ul></div>
+    <div class="card tcard reveal">
+      <div class="hd"><h3>C. Xử lý lỗi kỹ thuật phát sinh khi cập nhật Shopify</h3><span class="badge b-g">Đã xử lý</span></div>
+      <div class="plain"><b>Nói đơn giản</b><span>Khi lưu Theme, Shopify báo ba loại lỗi do cấu trúc kỹ thuật của các file không khớp nhau. Cả ba đã được xử lý và các file đã khớp trở lại.</span></div>
+      <ul class="todo"><li>Invalid Schema — đã xử lý.</li><li>Invalid Block Type — đã xử lý.</li><li>Invalid JSON — đã xử lý.</li><li>Đã khôi phục sự tương thích giữa Liquid Section và JSON Template.</li></ul>
+      <details class="tech"><summary><span class="pill">Kỹ thuật</span>Nguyên nhân và file liên quan</summary><div class="in">
+        <table class="kv">
+          <tr><th>Invalid Schema</th><td>Tệp <code>sections/tradeprogram.liquid</code>, thiết lập <code>sch_zip</code>: giá trị mặc định của ô ZIP bị để trống sau khi gỡ địa chỉ cũ, Shopify không chấp nhận giá trị rỗng. Đã bỏ giá trị mặc định rỗng.</td></tr>
+          <tr><th>Invalid Block Type</th><td>Tệp <code>templates/page.city-seo-v2.json</code> tham chiếu block <code>style_7TdRDE</code> mà Section Schema không khai báo. Đã khôi phục Section Liquid tương ứng để hai bên khớp nhau.</td></tr>
+          <tr><th>Invalid JSON</th><td>Mã Liquid bị dán nhầm vào JSON Template. Đã tách đúng hai tệp: <code>sections/city-seo-v2.liquid</code> và <code>templates/page.city-seo-v2.json</code>.</td></tr>
+        </table>
+      </div></details>
+    </div>
+
+    <div class="card tcard reveal">
+      <div class="hd"><h3>D. Kiểm tra hệ thống email doanh nghiệp</h3><span class="badge b-g">Đã thực hiện</span></div>
+      <div class="plain"><b>Nói đơn giản</b><span>Email của Shopify không thấy trong Zoho vì doanh nghiệp đã chuyển sang Google Workspace (Gmail). Khi mở đúng Gmail, các email cần tìm đều có mặt. Không có cấu hình email nào bị thay đổi.</span></div>
+      <ul class="todo"><li>Kiểm tra Zoho Mail, Cloudflare DNS và MX Records.</li><li>Truy cập đúng Gmail doanh nghiệp.</li><li>Tìm được email Theme Export, Product Export và báo cáo URL Redirect.</li></ul>
+      <details class="tech"><summary><span class="pill">Kỹ thuật</span>DNS và MX Records</summary><div class="in">
+        <table class="kv">
+          <tr><th>Quản lý DNS</th><td>Cloudflare.</td></tr>
+          <tr><th>MX Records</th><td>Kiểm tra 7 bản ghi: 5 bản ghi của tên miền chính trỏ về Google Workspace; 2 bản ghi thuộc Mailgun trên subdomain <code>mail</code>.</td></tr>
+          <tr><th>Cảnh báo của Zoho</th><td>“Yet to point MX Records” xuất hiện vì tên miền không còn trỏ về Zoho; đây là hệ quả của việc chuyển sang Google Workspace.</td></tr>
+          <tr><th>Quyết định</th><td>Không thay đổi DNS, MX Records hay cấu hình Mailgun.</td></tr>
+        </table>
+        <div class="mx"><div style="flex:5;background:var(--blue)">Google Workspace · 5</div><div style="flex:2;background:var(--gold);color:#0b2038">Mailgun · 2</div></div>
+      </div></details>
     </div>
   </section>
 
   <!-- 2 RESULTS -->
   <section id="results">
     <div class="sh reveal"><div class="n">2</div><h2>Kết quả ghi nhận</h2></div>
-    <p class="lead reveal">Những kết luận và kết quả rút ra từ công việc trong ngày.</p>
+    <p class="lead reveal">Những kết luận rút ra từ công việc trong ngày.</p>
     <div class="card reveal">
-      <div class="res"><div class="k">1</div><div><h3>Website đã được cập nhật theo hướng liên hệ tư vấn</h3><p>Thông tin địa chỉ, Google Maps và Structured Data liên quan địa chỉ cũ đã được cập nhật trên các trang đã nêu; khách được hướng đến tư vấn, báo giá và xác nhận phương án giao hàng.</p></div></div>
-      <div class="res"><div class="k">2</div><div><h3>Không cần chỉnh robots.txt và canonical</h3><p>Các URL bị chặn là những trang nội bộ thông thường; các URL trùng lặp được xác định là nguồn cấp dữ liệu (Atom Feed) chứ không phải trang nội dung. Page with Redirect được xem là hiện tượng bình thường, không mặc định là lỗi.</p></div></div>
-      <div class="res"><div class="k">3</div><div><h3>Các lỗi phát sinh khi lưu Theme đã được xử lý</h3><p>Sự tương thích giữa Liquid Section và JSON Template đã được khôi phục; không còn lỗi nào trong nhóm này được ghi nhận là tồn đọng.</p></div></div>
-      <div class="res"><div class="k">4</div><div><h3>Xác định đúng hệ thống email doanh nghiệp</h3><p>Email doanh nghiệp đang dùng Google Workspace. Nhờ đó đã tìm được email Theme Export, Product Export và báo cáo URL Redirect mà không phải thay đổi bất kỳ cấu hình nào.</p></div></div>
+      <div class="res"><div class="k">1</div><div><h3>Nội dung website đã chuyển sang hướng liên hệ tư vấn</h3><p>Các hạng mục cập nhật code ở mục A đã được thực hiện xong.</p></div></div>
+      <div class="res"><div class="k">2</div><div><h3>Không cần chỉnh robots.txt và canonical</h3><p>Các cảnh báo được xác định là hiện tượng bình thường; Page with Redirect không mặc định là lỗi.</p></div></div>
+      <div class="res"><div class="k">3</div><div><h3>Ba lỗi khi lưu Theme đã được xử lý</h3><p>Không còn lỗi nào trong nhóm này được ghi nhận là tồn đọng.</p></div></div>
+      <div class="res"><div class="k">4</div><div><h3>Xác định đúng hệ thống email</h3><p>Email doanh nghiệp đang dùng Google Workspace và đã lấy được các email cần thiết.</p></div></div>
     </div>
   </section>
 
   <!-- 3 VERIFY -->
   <section id="verify">
     <div class="sh reveal"><div class="n">3</div><h2>Nội dung cần xác minh</h2></div>
-    <p class="lead reveal">Đây là những nội dung chưa có kết quả xác minh độc lập. Chúng không mặc định là lỗi, chỉ là bước đối chiếu để hoàn tất ghi nhận.</p>
-    <div id="vlist">
-      <div class="vf reveal"><span class="badge b-o">Chờ xác minh</span><div><h3>Kết quả quét toàn bộ Theme sau cập nhật</h3><p>Đối chiếu nội dung Theme sau khi cập nhật xong.</p></div><label><input type="checkbox" data-k="theme">Đã xác minh</label></div>
-      <div class="vf reveal"><span class="badge b-o">Chờ xác minh</span><div><h3>Kết quả kiểm thử website thực tế</h3><p>Xem website đang chạy trên máy tính và điện thoại.</p></div><label><input type="checkbox" data-k="live">Đã xác minh</label></div>
-      <div class="vf reveal"><span class="badge b-o">Chờ xác minh</span><div><h3>Kết quả import Redirect</h3><p>Đối chiếu báo cáo URL Redirect mà Shopify gửi về email.</p></div><label><input type="checkbox" data-k="redirect">Đã xác minh</label></div>
-      <div class="vf reveal"><span class="badge b-o">Chờ xác minh</span><div><h3>Dữ liệu địa chỉ tại các hệ thống ngoài Theme</h3><p>Các nơi như Shopify Locations, Google Business Profile, email, tài liệu bán hàng.</p></div><label><input type="checkbox" data-k="external">Đã xác minh</label></div>
-    </div>
-    <div class="note reveal">Các ô “Đã xác minh” dành cho người phụ trách tự đánh dấu khi hoàn tất; trạng thái được lưu trong trình duyệt này.</div>
+    <p class="lead reveal">Những nội dung dưới đây chưa có kết quả xác minh độc lập. Chúng không mặc định là lỗi. Người phụ trách chọn trạng thái và ghi kết quả ngay tại từng mục; dữ liệu được lưu trong trình duyệt này.</p>
+    <div id="vlist"></div>
+  </section>
+
+  <section id="glossary">
+    <div class="sh reveal"><div class="n">?</div><h2>Giải thích thuật ngữ</h2></div>
+    <div class="card reveal"><div class="gl">
+      <div><b>Theme</b> — bộ giao diện của website Shopify.</div>
+      <div><b>Google Search Console</b> — công cụ miễn phí của Google báo tình trạng website trên Google.</div>
+      <div><b>404</b> — thông báo “không tìm thấy trang”.</div>
+      <div><b>Redirect 301</b> — tự động chuyển khách từ địa chỉ cũ sang địa chỉ mới.</div>
+      <div><b>robots.txt</b> — tệp chỉ dẫn cho Google biết khu vực nào không cần thu thập.</div>
+      <div><b>Canonical</b> — khai báo đâu là phiên bản chính khi nhiều địa chỉ có nội dung giống nhau.</div>
+      <div><b>Structured Data / JSON-LD</b> — dữ liệu giúp Google hiểu thông tin doanh nghiệp, như tên và địa chỉ.</div>
+      <div><b>Local SEO</b> — tối ưu để hiện trên Google theo khu vực phục vụ.</div>
+      <div><b>MX Record</b> — thiết lập cho biết email của tên miền được gửi về nhà cung cấp nào.</div>
+      <div><b>DNS</b> — “danh bạ” kết nối tên miền với website và email.</div>
+    </div></div>
   </section>
 
   <footer>USA Cabinets Outlet · Báo cáo công việc 09/12/2026<br>Báo cáo ghi nhận công việc kỹ thuật và không đưa ra nhận định về doanh thu, lượng truy cập hay thứ hạng Google.</footer>
@@ -266,13 +341,50 @@ footer{margin:54px 0 30px;border-top:1px solid var(--line);padding-top:16px;text
   $$('.reveal').forEach(function(el){io.observe(el)});
   window.addEventListener('beforeprint',function(){$$('.reveal').forEach(function(e){e.classList.add('in')});$$('[data-c]').forEach(function(e){e.textContent=e.dataset.c})});
 
-  var KEY='uco-verify-0912',st={};try{st=JSON.parse(ls(KEY)||'{}')}catch(e){}
-  $$('#vlist .vf').forEach(function(row){
-    var cb=$('input',row),b=$('.badge',row);
-    function paint(){row.classList.toggle('ok',cb.checked);b.className='badge '+(cb.checked?'b-g':'b-o');b.textContent=cb.checked?'Đã xác minh':'Chờ xác minh'}
-    cb.checked=!!st[cb.dataset.k];paint();
-    cb.onchange=function(){st[cb.dataset.k]=cb.checked;ls(KEY,JSON.stringify(st));paint()};
+  /* verify items */
+  var V=[
+    {k:'theme',t:'Kết quả quét toàn bộ Theme sau cập nhật',p:'Kiểm tra lại toàn bộ website sau khi cập nhật để chắc rằng không còn thông tin địa chỉ cũ ở nơi nào khác.',
+     tech:[['Nội dung đối chiếu','Số địa chỉ, mã ZIP và tên đường của địa chỉ cũ trong toàn bộ file Theme.'],['Nơi dễ bị bỏ sót','Structured Data, Google Maps, Metaobjects, meta title / meta description, các trang Local SEO.'],['Cách thực hiện','Export bản Theme mới nhất sau Final Patch, rồi tìm kiếm lại các từ khóa của địa chỉ cũ.']]},
+    {k:'live',t:'Kết quả kiểm thử website thực tế',p:'Mở website đang chạy trên máy tính và điện thoại để xem trang hiển thị đúng và các nút bấm hoạt động.',
+     tech:[['Trang cần xem','Trang chủ, Contact, About Us, Showroom, các trang Local SEO (Dallas, Frisco, Plano), Product, Collection, Trade Program.'],['Chức năng','Form liên hệ, nút Request a Quote / Schedule a Consultation, Google Maps, trang dùng mẫu city-seo-v2.'],['Dữ liệu có cấu trúc','Kiểm tra bằng công cụ Rich Results Test của Google.']]},
+    {k:'redirect',t:'Kết quả import Redirect',p:'Shopify đã gửi email báo cáo kết quả nhập danh sách chuyển hướng. Cần đọc báo cáo này để biết các đường dẫn cũ đã chuyển đúng chưa.',
+     tech:[['Nguồn','Email “Import URL Redirect Summary” trong Gmail doanh nghiệp.'],['Đối chiếu','Các dòng nhập thành công / không thành công với danh sách 301 đã đề xuất; riêng Gallery và Quartz Countertops.'],['Theo dõi tiếp','Cảnh báo 404 trong Google Search Console.']]},
+    {k:'external',t:'Dữ liệu địa chỉ tại các hệ thống ngoài Theme',p:'Địa chỉ cũ có thể còn nằm ở những nơi không thuộc website, cần xem lại để thông tin thống nhất.',
+     tech:[['Shopify','Shopify Locations, Shipping, Local Pickup, Checkout.'],['Google','Google Business Profile.'],['Kênh khác','Chữ ký email, email marketing, live chat, SMS / CRM, mẫu báo giá và hóa đơn, banner, hình ảnh và video quảng cáo.'],['Chính sách','Đối chiếu điều kiện giao hàng miễn phí và nội dung chính sách với doanh nghiệp.']]}
+  ];
+  var KEY='uco-verify-v2',st={};try{st=JSON.parse(ls(KEY)||'{}')}catch(e){}
+  var L={pending:'Chờ xác minh',ok:'Đã xác minh — đạt',fix:'Đã xác minh — cần điều chỉnh'};
+  var vl=$('#vlist');
+  V.forEach(function(v){
+    var d=document.createElement('div');d.className='card tcard vf2 reveal';
+    var rows=v.tech.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('');
+    d.innerHTML='<div class="hd"><h3>'+v.t+'</h3><div style="display:flex;gap:8px;align-items:center"><span class="badge b-o"></span><select class="sel" aria-label="Trạng thái"><option value="pending">'+L.pending+'</option><option value="ok">'+L.ok+'</option><option value="fix">'+L.fix+'</option></select></div></div>'+
+    '<div class="plain"><b>Nói đơn giản</b><span>'+v.p+'</span></div>'+
+    '<details class="tech"><summary><span class="pill">Kỹ thuật</span>Cần kiểm tra những gì</summary><div class="in"><table class="kv">'+rows+'</table></div></details>'+
+    '<textarea class="nt" placeholder="Ghi kết quả kiểm tra tại đây (tùy chọn)…" aria-label="Ghi chú kết quả"></textarea>';
+    vl.appendChild(d);
+    var sel=$('select',d),b=$('.badge',d),nt=$('textarea',d),s0=st[v.k]||{};
+    sel.value=s0.s||'pending';nt.value=s0.n||'';
+    function paint(){d.dataset.s=sel.value;b.className='badge '+(sel.value==='ok'?'b-g':sel.value==='fix'?'b-b':'b-o');b.textContent=L[sel.value];
+      var p=V.filter(function(x){return !(st[x.k]&&st[x.k].s&&st[x.k].s!=='pending')}).length;$('#pendKpi').textContent=p}
+    function save(){st[v.k]={s:sel.value,n:nt.value};ls(KEY,JSON.stringify(st));paint()}
+    sel.onchange=save;nt.oninput=save;paint();
+    io.observe(d);
   });
+
+  /* technical mode */
+  var allD=$$('details.tech'),tBtn=$('#toggleAll'),seg=$$('#seg button');
+  function sync(){
+    var n=allD.filter(function(d){return d.open}).length,all=n===allD.length;
+    tBtn.textContent=(all?'Thu gọn':'Mở rộng')+' chi tiết kỹ thuật ('+n+'/'+allD.length+')';
+    seg.forEach(function(b){b.classList.toggle('on',b.dataset.m===(all?'pro':'basic'))});
+  }
+  allD.forEach(function(d){d.addEventListener('toggle',sync)});
+  tBtn.addEventListener('click',function(){var o=allD.some(function(d){return !d.open});allD.forEach(function(d){d.open=o});sync();ls('uco-mode',o?'pro':'basic')});
+  seg.forEach(function(b){b.addEventListener('click',function(){var o=b.dataset.m==='pro';allD.forEach(function(d){d.open=o});sync();ls('uco-mode',b.dataset.m)})});
+  if(ls('uco-mode')==='pro')allD.forEach(function(d){d.open=true});
+  sync();
+  window.addEventListener('beforeprint',function(){allD.forEach(function(d){d.open=true})});
 })();
 </script>
 </body>
